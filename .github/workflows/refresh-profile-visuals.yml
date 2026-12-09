@@ -1,0 +1,64 @@
+name: Refresh contribution snake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 * * *'
+
+permissions: {}
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  snake:
+    if: github.repository == 'oyj135/oyj135' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: oyj135
+          outputs: github-contribution-snake.svg?color_snake=%23CF693B&color_dots=%23BCD6D9,%2386BCCE,%236CA3AA,%235B9096,%2350838D
+      - name: Respect reduced motion
+        run: |
+          test -s github-contribution-snake.svg
+          python3 -c 'from pathlib import Path; p=Path("github-contribution-snake.svg"); source=p.read_text(); assert source.endswith("</svg>"); p.write_text(source.removesuffix("</svg>") + "<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></svg>\n")'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-snake
+          path: github-contribution-snake.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: snake
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-snake
+          path: generated
+      - name: Publish the updated animation
+        env:
+          GIT_AUTHOR_NAME: 'github-actions[bot]'
+          GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_COMMITTER_NAME: 'github-actions[bot]'
+          GIT_COMMITTER_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          test -s generated/github-contribution-snake.svg
+          cp -- generated/github-contribution-snake.svg assets/github-contribution-snake.svg
+          git add -- assets/github-contribution-snake.svg
+          if git diff --cached --quiet -- assets/github-contribution-snake.svg; then
+            exit 0
+          fi
+          git commit -m 'Refresh GitHub contribution snake' -- assets/github-contribution-snake.svg
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
