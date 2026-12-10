@@ -26,7 +26,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=oyj135&show_icons=true&hide=stars,contribs&hide_rank=true&hide_title=true&show=prs_reviewed&include_all_commits=true&locale=cn&disable_animations=true&${{ env.PROFILE_CARD_COLORS }}
+          options: username=oyj135&show_icons=true&hide=stars,contribs&hide_rank=true&hide_title=true&show=prs_reviewed&include_all_commits=true&locale=en&disable_animations=true&${{ env.PROFILE_CARD_COLORS }}
           path: generated/github-stats.svg
           token: ${{ github.token }}
           core_version: 2.3.1
