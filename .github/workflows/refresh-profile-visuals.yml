@@ -1,4 +1,7 @@
-name: Refresh contribution snake
+name: Refresh profile visuals
+
+env:
+  PROFILE_CARD_COLORS: bg_color_light=F3F8F7&bg_color_dark=173B45&title_color_light=173B45&title_color_dark=F3F8F7&text_color_light=32636A&text_color_dark=DCEAF0&border_color_light=A9CDCF&border_color_dark=32636A
 
 on:
   workflow_dispatch:
@@ -8,10 +11,42 @@ on:
 permissions: {}
 
 concurrency:
-  group: contribution-snake
+  group: profile-visuals
   cancel-in-progress: false
 
 jobs:
+  cards:
+    if: github.repository == 'oyj135/oyj135' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate GitHub statistics card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=oyj135&show_icons=true&hide=stars,contribs&hide_rank=true&hide_title=true&show=prs_reviewed&include_all_commits=true&locale=cn&disable_animations=true&${{ env.PROFILE_CARD_COLORS }}
+          path: generated/github-stats.svg
+          token: ${{ github.token }}
+          core_version: 2.3.1
+          fail_on_error: true
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=oyj135&layout=compact&langs_count=6&hide_title=true&disable_animations=true&locale=cn&${{ env.PROFILE_CARD_COLORS }}
+          path: generated/top-langs.svg
+          token: ${{ github.token }}
+          core_version: 2.3.1
+          fail_on_error: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-cards
+          path: generated/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
   snake:
     if: github.repository == 'oyj135/oyj135' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     permissions:
@@ -35,7 +70,8 @@ jobs:
           retention-days: 1
 
   publish:
-    needs: snake
+    if: github.repository == 'oyj135/oyj135' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    needs: [cards, snake]
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -44,9 +80,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: profile-snake
+          pattern: profile-*
+          merge-multiple: true
           path: generated
-      - name: Publish the updated animation
+      - name: Publish updated profile images
         env:
           GIT_AUTHOR_NAME: 'github-actions[bot]'
           GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
@@ -54,11 +91,17 @@ jobs:
           GIT_COMMITTER_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          test -s generated/github-contribution-snake.svg
-          cp -- generated/github-contribution-snake.svg assets/github-contribution-snake.svg
-          git add -- assets/github-contribution-snake.svg
-          if git diff --cached --quiet -- assets/github-contribution-snake.svg; then
+          for image in github-stats.svg top-langs.svg github-contribution-snake.svg; do
+            test -s "generated/$image"
+            cp -- "generated/$image" "assets/$image"
+            git add -- "assets/$image"
+          done
+          if git diff --cached --quiet -- assets/github-stats.svg assets/top-langs.svg assets/github-contribution-snake.svg; then
             exit 0
           fi
-          git commit -m 'Refresh GitHub contribution snake' -- assets/github-contribution-snake.svg
-          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+          git commit -m 'Refresh GitHub profile cards and snake' -- assets/github-stats.svg assets/top-langs.svg assets/github-contribution-snake.svg
+          if ! git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"; then
+            git fetch origin "$DEFAULT_BRANCH"
+            git rebase "origin/$DEFAULT_BRANCH"
+            git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+          fi

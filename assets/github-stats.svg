@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="195" viewBox="0 0 500 195" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub 统计</title>
+  <desc id="desc">统计卡将在 GitHub Actions 首次成功运行后更新。</desc>
+  <rect width="500" height="195" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="24" y="38" font-size="18" font-weight="600">GitHub 统计</text>
+    <text x="24" y="82" font-size="14">提交　　PR　　PR 评审　　Issue</text>
+    <text x="24" y="126" font-size="14" fill="#59636e">等待首次 GitHub Actions 更新</text>
+    <text x="24" y="158" font-size="12" fill="#59636e">数据来自公开仓库；当前为占位卡片</text>
+  </g>
+</svg>
