@@ -7,8 +7,8 @@
 ## GitHub 统计与常用语言
 
 <p align="center">
-  <img src="assets/github-stats.svg" height="150" alt="GitHub 统计卡：提交、PR、评审和 Issue">
-  <img src="assets/top-langs.svg" height="150" alt="常用语言分布">
+  <img src="assets/github-stats.svg" width="340" alt="GitHub 统计卡：提交、PR、评审和 Issue"> &emsp;
+  <img src="assets/top-langs.svg" width="340" alt="常用语言分布"> &emsp;
 </p>
 
 ## 贡献贪吃蛇

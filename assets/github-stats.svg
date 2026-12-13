@@ -1,8 +1,8 @@
 
       <svg
-        width="304"
-        height="140"
-        viewBox="0 0 304 140"
+        width="300"
+        height="135"
+        viewBox="0 0 300 135"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -179,7 +179,7 @@
           rx="4.5"
           height="99%"
           stroke="#A9CDCF"
-          width="303"
+          width="299"
           fill="#F3F8F7"
           stroke-opacity="1"
         />
@@ -208,7 +208,7 @@
         data-testid="commits"
       >484</text>
     </g>
-  </g><g transform="translate(0, 25)">
+  </g><g transform="translate(0, 24)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -223,7 +223,7 @@
         data-testid="prs"
       >8</text>
     </g>
-  </g><g transform="translate(0, 50)">
+  </g><g transform="translate(0, 48)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -238,7 +238,7 @@
         data-testid="issues"
       >1</text>
     </g>
-  </g><g transform="translate(0, 75)">
+  </g><g transform="translate(0, 72)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)"><a href="https://github.com/search?q=reviewed-by%3Aoyj135+-author%3Aoyj135&amp;type=pullrequests">
       
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -258,4 +258,3 @@
   
         </g>
       </svg>
-    
