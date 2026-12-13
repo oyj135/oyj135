@@ -4,13 +4,12 @@
 
 写点代码，也把踩过的坑记下来。
 
-## GitHub 统计
+## GitHub 统计与常用语言
 
-![GitHub 统计卡：提交、PR、评审和 Issue](assets/github-stats.svg)
-
-## 常用语言
-
-![常用语言分布](assets/top-langs.svg)
+<p align="center">
+  <img src="assets/github-stats.svg" height="150" alt="GitHub 统计卡：提交、PR、评审和 Issue">
+  <img src="assets/top-langs.svg" height="150" alt="常用语言分布">
+</p>
 
 ## 贡献贪吃蛇
 

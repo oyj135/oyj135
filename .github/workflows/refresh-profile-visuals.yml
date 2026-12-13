@@ -57,11 +57,24 @@ jobs:
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: oyj135
-          outputs: github-contribution-snake.svg?color_snake=%23CF693B&color_dots=%23BCD6D9,%2386BCCE,%236CA3AA,%235B9096,%2350838D
-      - name: Respect reduced motion
+          outputs: github-contribution-snake.svg?color_snake=%23E94367&color_dots=%23E5EFEE,%2372D7BF,%2322AA9F,%23097D8D,%23164B69
+      - name: Apply dark colors and respect reduced motion
         run: |
-          test -s github-contribution-snake.svg
-          python3 -c 'from pathlib import Path; p=Path("github-contribution-snake.svg"); source=p.read_text(); assert source.endswith("</svg>"); p.write_text(source.removesuffix("</svg>") + "<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></svg>\n")'
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("github-contribution-snake.svg")
+          svg = path.read_text(encoding="utf-8").rstrip()
+          assert svg.endswith("</svg>")
+          svg = svg.replace("><desc>", ">\n<title>GitHub 贡献贪吃蛇</title>\n<desc>", 1)
+          styles = """<style>
+          @media (prefers-color-scheme: dark) {
+            :root { --cs: #FF8CA3; --ce: #1B303B; --c0: var(--ce); --c1: #21617A; --c2: #159398; --c3: #33C7AC; --c4: #94F2CF; }
+          }
+          @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+          </style>"""
+          path.write_text(svg.removesuffix("</svg>") + f"\n{styles}\n</svg>\n", encoding="utf-8")
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-snake
